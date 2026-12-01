@@ -15,7 +15,8 @@ public class Craftsman extends Merchant {
        public void sellEquipment() {
     System.out.println("You bought from the Craftsman!");
 }
-             public void checkIfUpgradable() { //someone fix my method name
-    System.out.println("You bought from the Craftsman!");
+             public boolean checkIfUpgradable() { //someone fix my method name
+    System.out.println("Checked if upgradable");
+           return false;
 }
 }

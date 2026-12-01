@@ -20,6 +20,7 @@ public class Merchant {
         this.name = name;
         this.merchantType = merchantType;
         this.speciality = speciality;
+        Merchant.stockedItems = new ArrayList<>();
     }
     
     public void buyItem(){
