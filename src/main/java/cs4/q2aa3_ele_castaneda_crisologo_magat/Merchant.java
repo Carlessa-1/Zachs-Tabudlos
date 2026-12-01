@@ -12,7 +12,7 @@ import java.util.ArrayList;
  */
 public class Merchant {
     protected String name;
-    protected static ArrayList<String> stockedItems = new ArrayList<>();
+    protected ArrayList<String> stockedItems = new ArrayList<>();
     protected String merchantType;
     protected String speciality;
     
@@ -20,7 +20,7 @@ public class Merchant {
         this.name = name;
         this.merchantType = merchantType;
         this.speciality = speciality;
-        Merchant.stockedItems = new ArrayList<>();
+        stockedItems = new ArrayList<>();
     }
     
     public void buyItem(){

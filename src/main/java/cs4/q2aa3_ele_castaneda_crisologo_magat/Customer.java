@@ -15,14 +15,14 @@ public class Customer {
     private String order;
     private int patience;
     private int baseTip;
-    private static ArrayList<String> customerTraits = new ArrayList<>();
+    private ArrayList<String> customerTraits = new ArrayList<>();
     
     public Customer(String name, String order, int patience, int baseTip){
         this.name = name;
         this.order = order;
         this.patience = patience;
         this.baseTip = baseTip;
-        Customer.customerTraits = new ArrayList<>();
+        customerTraits = new ArrayList<>();
     }
     
     public void lowerPatience(){
