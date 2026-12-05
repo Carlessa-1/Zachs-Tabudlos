@@ -10,6 +10,10 @@ package cs4.q2aa3_ele_castaneda_crisologo_magat;
  */
 public class Potion {
 
+    private String name;
+    private String recipe;
+    private String quality;
+    
     public void setName(String name) {
         this.name = name;
     }
@@ -33,9 +37,6 @@ public class Potion {
     public String getQuality() {
         return quality;
     }
-    private String name;
-    private String recipe;
-    private String quality;
     
     public Potion(){
         this.name = name;

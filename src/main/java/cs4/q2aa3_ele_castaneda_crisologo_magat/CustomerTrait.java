@@ -46,6 +46,6 @@ public class CustomerTrait {
     }
     
     public void applyTrait(){
-        System.out.println("Trait was applied.");
+        System.out.println("The" + name + " was applied.");
     }
 }

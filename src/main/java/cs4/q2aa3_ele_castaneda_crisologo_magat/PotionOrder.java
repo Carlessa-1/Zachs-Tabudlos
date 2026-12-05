@@ -47,6 +47,10 @@ public class PotionOrder {
         System.out.println("Checked if acceptable");
         return false;
     }
+    
+    public void placeOrder(){
+        System.out.println("You placed an order for " + name);
+    }
 
 
 
