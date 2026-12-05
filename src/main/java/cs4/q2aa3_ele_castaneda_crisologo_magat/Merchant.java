@@ -27,5 +27,8 @@ public class Merchant {
     System.out.println("You bought an Item!");
     }
     
+    public void visitMerchant(){
+    System.out.println("You visited the " + name + ".");
+    }
 }
 
