@@ -13,6 +13,30 @@ public class PotionOrder {
     private String minimumQuality;
     private int maxTime;
     
+     public String getName() {
+        return name;
+    }
+
+    public String getMinimumQuality() {
+        return minimumQuality;
+    }
+
+    public int getMaxTime() {
+        return maxTime;
+    }
+    
+        public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setMinimumQuality(String minimumQuality) {
+        this.minimumQuality = minimumQuality;
+    }
+
+    public void setMaxTime(int maxTime) {
+        this.maxTime = maxTime;
+    }
+    
     public PotionOrder(String name, String minimumQuality, int maxTime){
         this.name = name;
         this.minimumQuality = minimumQuality;
@@ -23,4 +47,8 @@ public class PotionOrder {
         System.out.println("Checked if acceptable");
         return false;
     }
+
+
+
+   
 }
