@@ -25,4 +25,48 @@ public class Recipe {
         craftingSteps = new ArrayList<>();
         
     }
+    
+    public void canCraft(){
+        System.out.println("You crafted an item."); 
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setIng1(String ing1) {
+        this.ing1 = ing1;
+    }
+
+    public void setIng2(String ing2) {
+        this.ing2 = ing2;
+    }
+
+    public void setIng3(String ing3) {
+        this.ing3 = ing3;
+    }
+
+    public void setCraftingSteps(ArrayList<String> craftingSteps) {
+        this.craftingSteps = craftingSteps;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getIng1() {
+        return ing1;
+    }
+
+    public String getIng2() {
+        return ing2;
+    }
+
+    public String getIng3() {
+        return ing3;
+    }
+
+    public ArrayList<String> getCraftingSteps() {
+        return craftingSteps;
+    }
 }

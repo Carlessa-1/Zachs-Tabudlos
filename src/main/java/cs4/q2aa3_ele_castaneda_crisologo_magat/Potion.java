@@ -9,6 +9,30 @@ package cs4.q2aa3_ele_castaneda_crisologo_magat;
  * @author pc
  */
 public class Potion {
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setRecipe(String recipe) {
+        this.recipe = recipe;
+    }
+
+    public void setQuality(String quality) {
+        this.quality = quality;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getRecipe() {
+        return recipe;
+    }
+
+    public String getQuality() {
+        return quality;
+    }
     private String name;
     private String recipe;
     private String quality;

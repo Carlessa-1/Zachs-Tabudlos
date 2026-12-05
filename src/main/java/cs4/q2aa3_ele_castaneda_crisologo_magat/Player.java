@@ -11,10 +11,26 @@ import java.util.ArrayList;
  * @author pc
  */
 public class Player {
-    String name;
-    int gold;
+    private String name;
+    private int gold;
     private ArrayList<String> inventory = new ArrayList<>();
     private ArrayList<String> tools = new ArrayList<>();
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setGold(int gold) {
+        this.gold = gold;
+    }
+
+    public void setInventory(ArrayList<String> inventory) {
+        this.inventory = inventory;
+    }
+
+    public void setTools(ArrayList<String> tools) {
+        this.tools = tools;
+    }
     
     public Player(String name, int gold){
         this.name = name;
@@ -33,5 +49,21 @@ public class Player {
     
     public void craftPotion(){
         System.out.println("You crafted a potion!");
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getGold() {
+        return gold;
+    }
+
+    public ArrayList<String> getInventory() {
+        return inventory;
+    }
+
+    public ArrayList<String> getTools() {
+        return tools;
     }
 }

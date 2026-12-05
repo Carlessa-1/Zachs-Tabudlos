@@ -14,6 +14,46 @@ public class Ingredient {
     private int basePrice;
     private String source;
     private String rarity;
+
+    public String getName() {
+        return name;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public int getBasePrice() {
+        return basePrice;
+    }
+
+    public String getSource() {
+        return source;
+    }
+
+    public String getRarity() {
+        return rarity;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public void setBasePrice(int basePrice) {
+        this.basePrice = basePrice;
+    }
+
+    public void setSource(String source) {
+        this.source = source;
+    }
+
+    public void setRarity(String rarity) {
+        this.rarity = rarity;
+    }
     
     public Ingredient(String name, String type, int basePrice, String source, String rarity){
         this.name = name;

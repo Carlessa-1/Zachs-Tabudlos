@@ -15,6 +15,47 @@ public class Equipment implements Upgradable {
     private double speedMult;
     private int upgCost;
     
+    
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public void setTier(String tier) {
+        this.tier = tier;
+    }
+
+    public void setSpeedMult(double speedMult) {
+        this.speedMult = speedMult;
+    }
+
+    public void setUpgCost(int upgCost) {
+        this.upgCost = upgCost;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public String getTier() {
+        return tier;
+    }
+
+    public double getSpeedMult() {
+        return speedMult;
+    }
+
+    public int getUpgCost() {
+        return upgCost;
+    }
+    
     public Equipment(String name, String type, String tier, double speedMult, int upgCost){
         this.name = name;
         this.type = type;

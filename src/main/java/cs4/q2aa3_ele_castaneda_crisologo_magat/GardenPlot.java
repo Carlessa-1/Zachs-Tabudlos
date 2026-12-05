@@ -26,5 +26,29 @@ public class GardenPlot {
     public void resetPlot(){
         System.out.println("You reset the plot.");
     } 
+
+    public void setPlantedIng(String plantedIng) {
+        this.plantedIng = plantedIng;
+    }
+
+    public void setGrowthTime(int growthTime) {
+        this.growthTime = growthTime;
+    }
+
+    public void setGrowthProg(int growthProg) {
+        this.growthProg = growthProg;
+    }
+
+    public String getPlantedIng() {
+        return plantedIng;
+    }
+
+    public int getGrowthTime() {
+        return growthTime;
+    }
+
+    public int getGrowthProg() {
+        return growthProg;
+    }
     }
 

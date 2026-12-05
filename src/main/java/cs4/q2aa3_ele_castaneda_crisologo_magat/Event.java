@@ -11,8 +11,16 @@ import java.util.ArrayList;
  * @author pc
  */
 public class Event { //what is trigger day is this a var or like method)
-    String name;
+    private String name;
     private ArrayList<String> boostedPotions = new ArrayList<>();
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setBoostedPotions(ArrayList<String> boostedPotions) {
+        this.boostedPotions = boostedPotions;
+    }
     
     public Event(String name){
         this.name = name;
@@ -22,6 +30,14 @@ public class Event { //what is trigger day is this a var or like method)
     public boolean isActive(){
         System.out.println("Checked if event is active.");
         return false;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public ArrayList<String> getBoostedPotions() {
+        return boostedPotions;
     }
     
 }

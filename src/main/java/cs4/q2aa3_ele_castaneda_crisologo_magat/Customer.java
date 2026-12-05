@@ -33,7 +33,7 @@ public class Customer {
         System.out.println("Tip was computed");
     }
     
-    public boolean checkIfComplete(){
+    public boolean isComplete(){
         System.out.println("Checked if complete");
         return false;  
     }

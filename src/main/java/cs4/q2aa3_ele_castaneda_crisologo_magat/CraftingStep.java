@@ -9,4 +9,5 @@ package cs4.q2aa3_ele_castaneda_crisologo_magat;
  * @author pc
  */
 public class CraftingStep { //actually idk what to do for this one 
+    
 }
