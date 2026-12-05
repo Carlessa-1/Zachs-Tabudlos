@@ -16,6 +16,22 @@ public class Player {
     private ArrayList<String> inventory = new ArrayList<>();
     private ArrayList<String> tools = new ArrayList<>();
 
+     public String getName() {
+        return name;
+    }
+
+    public int getGold() {
+        return gold;
+    }
+
+    public ArrayList<String> getInventory() {
+        return inventory;
+    }
+
+    public ArrayList<String> getTools() {
+        return tools;
+    }
+    
     public void setName(String name) {
         this.name = name;
     }
@@ -40,7 +56,7 @@ public class Player {
     }
     
     public void buyItem(){
-        System.out.println("You bought an item!");
+        System.out.println("You bought an item!"); 
     }
     
     public void plantSeed(){
@@ -50,20 +66,10 @@ public class Player {
     public void craftPotion(){
         System.out.println("You crafted a potion!");
     }
+    
+    public void recievePayment(Potion potion){
+        System.out.println("You recieved x gold!");
+    }   
+    
 
-    public String getName() {
-        return name;
-    }
-
-    public int getGold() {
-        return gold;
-    }
-
-    public ArrayList<String> getInventory() {
-        return inventory;
-    }
-
-    public ArrayList<String> getTools() {
-        return tools;
-    }
 }

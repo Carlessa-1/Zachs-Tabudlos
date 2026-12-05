@@ -10,18 +10,18 @@ package cs4.q2aa3_ele_castaneda_crisologo_magat;
  */
 public class GardenPlot {
     private String plantedIng;
-    private int growthTime;
-    private int growthProg;
+    private double growthTime;
+    private double growthProg;
     
-    public GardenPlot (String plantedIng, int growthTime, int growthProg){
+    public GardenPlot (String plantedIng, double growthTime, double growthProg){
         this.plantedIng = plantedIng;
         this.growthTime = growthTime;
         this.growthProg = growthProg;
     }
     
-    public void harvestIng(){
-        System.out.println("You harvested an ingredient!");
-    }
+    public void harvest(){
+        System.out.println("You harvested "+ plantedIng + ".");
+    } 
     
     public void resetPlot(){
         System.out.println("You reset the plot.");
@@ -31,11 +31,11 @@ public class GardenPlot {
         this.plantedIng = plantedIng;
     }
 
-    public void setGrowthTime(int growthTime) {
+    public void setGrowthTime(double growthTime) {
         this.growthTime = growthTime;
     }
 
-    public void setGrowthProg(int growthProg) {
+    public void setGrowthProg(double growthProg) {
         this.growthProg = growthProg;
     }
 
@@ -43,11 +43,11 @@ public class GardenPlot {
         return plantedIng;
     }
 
-    public int getGrowthTime() {
+    public double getGrowthTime() {
         return growthTime;
     }
 
-    public int getGrowthProg() {
+    public double getGrowthProg() {
         return growthProg;
     }
     }

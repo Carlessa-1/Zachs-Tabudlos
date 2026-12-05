@@ -37,8 +37,7 @@ public class CustomerTrait {
         this.patienceMultiplier = patienceMultiplier;
     }
     
-    
-    
+   
     public CustomerTrait(String name, double tipMultiplier, double patienceMultiplier){
         this.name = name;
         this.tipMultiplier = tipMultiplier;
@@ -48,4 +47,5 @@ public class CustomerTrait {
     public void applyTrait(){
         System.out.println("The" + name + " was applied.");
     }
+    
 }

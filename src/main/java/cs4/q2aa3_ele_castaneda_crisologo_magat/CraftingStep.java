@@ -22,4 +22,8 @@ public class CraftingStep { //actually idk what to do for this one
     public void executeStep(){
         System.out.println("Executed the  " + action + " action.");
     }
+    
+    public boolean checkInput(String action, Equipment equipment) {
+    return this.action.equals(action) && this.equipment.equals(equipment);
+}
 }

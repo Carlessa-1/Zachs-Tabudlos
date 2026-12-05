@@ -38,4 +38,8 @@ public class Customer {
         return false;  
     }
     
+    public void recievePotion(){
+        System.out.println("Customer recieved their potion");
+    }
+    
 }

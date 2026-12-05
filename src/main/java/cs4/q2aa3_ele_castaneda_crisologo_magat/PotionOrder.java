@@ -10,18 +10,18 @@ package cs4.q2aa3_ele_castaneda_crisologo_magat;
  */
 public class PotionOrder {
     private String name;
-    private String minimumQuality;
-    private int maxTime;
+    private int minimumQuality;
+    private double maxTime;
     
      public String getName() {
         return name;
     }
 
-    public String getMinimumQuality() {
+    public int getMinimumQuality() {
         return minimumQuality;
     }
 
-    public int getMaxTime() {
+    public double getMaxTime() {
         return maxTime;
     }
     
@@ -29,28 +29,38 @@ public class PotionOrder {
         this.name = name;
     }
 
-    public void setMinimumQuality(String minimumQuality) {
+    public void setMinimumQuality(int minimumQuality) {
         this.minimumQuality = minimumQuality;
     }
 
-    public void setMaxTime(int maxTime) {
+    public void setMaxTime(double maxTime) {
         this.maxTime = maxTime;
     }
     
-    public PotionOrder(String name, String minimumQuality, int maxTime){
+    public PotionOrder(String name, int minimumQuality, double maxTime){
         this.name = name;
         this.minimumQuality = minimumQuality;
         this.maxTime = maxTime;
     }
     
-    public boolean checkIfAcceptable(){
-        System.out.println("Checked if acceptable");
-        return false;
+public boolean isAcceptable(Potion potion) {
+    if(potion.getQuality() >= minimumQuality){
+        System.out.println("Potion is acceptable");
     }
+    else{
+        System.out.println("Potion is not acceptable");
+    }
+    
+    return potion.getQuality() >= minimumQuality;
+}
     
     public void placeOrder(){
         System.out.println("You placed an order for " + name);
     }
+    
+public void isCorrect(){
+    System.out.println("The potion order is correct!");
+}
 
 
 

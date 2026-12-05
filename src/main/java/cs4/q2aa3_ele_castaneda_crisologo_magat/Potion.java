@@ -4,6 +4,8 @@
  */
 package cs4.q2aa3_ele_castaneda_crisologo_magat;
 
+import java.util.List;
+
 /**
  *
  * @author pc
@@ -12,7 +14,7 @@ public class Potion {
 
     private String name;
     private String recipe;
-    private String quality;
+    private int quality;
     
     public void setName(String name) {
         this.name = name;
@@ -22,7 +24,7 @@ public class Potion {
         this.recipe = recipe;
     }
 
-    public void setQuality(String quality) {
+    public void setQuality(int quality) {
         this.quality = quality;
     }
 
@@ -34,18 +36,19 @@ public class Potion {
         return recipe;
     }
 
-    public String getQuality() {
+    public int getQuality() {
         return quality;
     }
     
-    public Potion(){
+    public Potion(String name, String recipe, int quality){
         this.name = name;
         this.recipe = recipe;
         this.quality = quality;
     }
         
-    public boolean matchesOrder(){
+    public boolean matchesOrder() {
         System.out.println("Checked if potion order matches.");
         return false;
     }
+    
 }
