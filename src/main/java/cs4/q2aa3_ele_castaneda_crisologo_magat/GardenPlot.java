@@ -12,20 +12,68 @@ public class GardenPlot {
     private String plantedIng;
     private double growthTime;
     private double growthProg;
-    
-    public GardenPlot (String plantedIng, double growthTime, double growthProg){
+
+    public GardenPlot(String plantedIng, double growthTime,
+            double growthProg) {
         this.plantedIng = plantedIng;
         this.growthTime = growthTime;
         this.growthProg = growthProg;
     }
-    
-    public void harvest(){
-        System.out.println("You harvested "+ plantedIng + ".");
-    } 
-    
-    public void resetPlot(){
-        System.out.println("You reset the plot.");
-    } 
+
+    public boolean isEmpty() {
+        return plantedIng == null;
+    }
+
+    public boolean isReady() {
+        return !isEmpty() && growthProg >= growthTime;
+    }
+
+    public void grow(double timePassed) {
+        if (isEmpty()) {
+            System.out.println("This plot is empty.");
+            return;
+        }
+
+        if (timePassed <= 0) {
+            System.out.println("Growth time must be greater than zero.");
+            return;
+        }
+
+        growthProg += timePassed;
+
+        if (growthProg >= growthTime) {
+            growthProg = growthTime;
+            System.out.println(plantedIng + " is fully grown!");
+        } else {
+            System.out.println(plantedIng + " growth: "
+                    + growthProg + "/" + growthTime);
+        }
+    }
+
+    public String harvest() {
+        if (isEmpty()) {
+            System.out.println("There is nothing planted in this plot.");
+            return null;
+        }
+
+        if (!isReady()) {
+            System.out.println(plantedIng + " is not ready to harvest.");
+            return null;
+        }
+
+        String harvested = plantedIng;
+
+        System.out.println("You harvested " + harvested + ".");
+        resetPlot();
+
+        return harvested;
+    }
+
+    public void resetPlot() {
+        plantedIng = null;
+        growthProg = 0;
+        growthTime = 0;
+    }
 
     public void setPlantedIng(String plantedIng) {
         this.plantedIng = plantedIng;
@@ -50,5 +98,4 @@ public class GardenPlot {
     public double getGrowthProg() {
         return growthProg;
     }
-    }
-
+}

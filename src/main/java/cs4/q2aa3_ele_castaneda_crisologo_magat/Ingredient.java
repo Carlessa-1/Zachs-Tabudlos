@@ -15,6 +15,14 @@ public class Ingredient {
     private String source;
     private String rarity;
 
+    public Ingredient(String name, String type, int basePrice, String source, String rarity) {
+        this.name = name;
+        this.type = type;
+        this.basePrice = basePrice;
+        this.source = source;
+        this.rarity = rarity;
+    }
+
     public String getName() {
         return name;
     }
@@ -54,17 +62,8 @@ public class Ingredient {
     public void setRarity(String rarity) {
         this.rarity = rarity;
     }
-    
-    public Ingredient(String name, String type, int basePrice, String source, String rarity){
-        this.name = name;
-        this.type = type;
-        this.basePrice = basePrice;
-        this.source = source;
-        this.rarity = rarity;
-    }
-    
-    public boolean isAvailable(){
-        System.out.println("Checked if this ingredient was available");
-        return false;
+
+    public boolean isAvailable(String location) {
+        return source.equalsIgnoreCase(location) || source.equalsIgnoreCase("Both");
     }
 }

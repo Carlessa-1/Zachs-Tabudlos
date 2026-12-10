@@ -11,21 +11,21 @@ import java.util.List;
  * @author pc
  */
 public class Potion {
-
     private String name;
     private String recipe;
     private int quality;
-    
-    public void setName(String name) {
+    private double timeTaken;
+
+    public Potion(String name, String recipe, int quality) {
+        this(name, recipe, quality, 0.0);
+    }
+
+    public Potion(String name, String recipe, int quality,
+            double timeTaken) {
         this.name = name;
-    }
-
-    public void setRecipe(String recipe) {
         this.recipe = recipe;
-    }
-
-    public void setQuality(int quality) {
         this.quality = quality;
+        this.timeTaken = timeTaken;
     }
 
     public String getName() {
@@ -39,16 +39,28 @@ public class Potion {
     public int getQuality() {
         return quality;
     }
-    
-    public Potion(String name, String recipe, int quality){
+
+    public double getTimeTaken() {
+        return timeTaken;
+    }
+
+    public void setName(String name) {
         this.name = name;
+    }
+
+    public void setRecipe(String recipe) {
         this.recipe = recipe;
+    }
+
+    public void setQuality(int quality) {
         this.quality = quality;
     }
-        
-    public boolean matchesOrder() {
-        System.out.println("Checked if potion order matches.");
-        return false;
+
+    public void setTimeTaken(double timeTaken) {
+        this.timeTaken = timeTaken;
     }
-    
+
+    public boolean matchesOrder(PotionOrder order) {
+        return name.equalsIgnoreCase(order.getName()) && order.isAcceptable(this);
+    }
 }

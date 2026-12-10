@@ -13,6 +13,12 @@ public class CustomerTrait {
     private double tipMultiplier;
     private double patienceMultiplier;
 
+    public CustomerTrait(String name, double tipMultiplier, double patienceMultiplier) {
+        this.name = name;
+        this.tipMultiplier = tipMultiplier;
+        this.patienceMultiplier = patienceMultiplier;
+    }
+
     public String getName() {
         return name;
     }
@@ -36,16 +42,8 @@ public class CustomerTrait {
     public void setPatienceMultiplier(double patienceMultiplier) {
         this.patienceMultiplier = patienceMultiplier;
     }
-    
-   
-    public CustomerTrait(String name, double tipMultiplier, double patienceMultiplier){
-        this.name = name;
-        this.tipMultiplier = tipMultiplier;
-        this.patienceMultiplier = patienceMultiplier;
+
+    public void applyTrait() {
+        System.out.println(name + " customer trait applied.");
     }
-    
-    public void applyTrait(){
-        System.out.println("The" + name + " was applied.");
-    }
-    
 }

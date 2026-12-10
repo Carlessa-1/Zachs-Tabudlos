@@ -12,23 +12,47 @@ import java.util.ArrayList;
  */
 public class Merchant {
     protected String name;
-    protected ArrayList<String> stockedItems = new ArrayList<>();
+    protected ArrayList<String> stockedItems;
     protected String merchantType;
     protected String speciality;
-    
-    public Merchant (String name, String merchantType, String speciality){
+
+    public Merchant(String name, String merchantType, String speciality) {
         this.name = name;
         this.merchantType = merchantType;
         this.speciality = speciality;
         stockedItems = new ArrayList<>();
     }
-    
-    public void buyItem(){
-    System.out.println("You bought an Item!");
+
+    public boolean sellItem(String itemName) {
+        int index = stockedItems.indexOf(itemName);
+
+        if (index >= 0) {
+            stockedItems.remove(index);
+            System.out.println(name + " sold " + itemName + ".");
+            return true;
+        }
+
+        System.out.println(itemName + " is not available at " + name + ".");
+        return false;
     }
-    
-    public void visitMerchant(){
-    System.out.println("You visited the " + name + ".");
+
+    public void visitMerchant() {
+        System.out.println("You visited " + name + ", the " + merchantType + ".");
+    }
+
+    public void addStock(String itemName) {
+        stockedItems.add(itemName);
+    }
+
+    public ArrayList<String> getStockedItems() {
+        return new ArrayList<>(stockedItems);
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getSpeciality() {
+        return speciality;
     }
 }
-

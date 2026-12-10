@@ -63,13 +63,28 @@ public class Equipment implements Upgradable {
         this.speedMult = speedMult;
         this.upgCost = upgCost;
     }
-    public boolean checkIfUpgradable(){
-        System.out.println("Checked if equipment was upgradable");
-        return false;
+    public boolean canUpgrade(){
+        return !tier.equals("3");
     }
     
     @Override
     public void upgrade(){
-        System.out.println("You upgraded your equipment!");
+        if(canUpgrade()) {
+            switch (tier) {
+                case "1":
+                    tier = "2";
+                    break;
+                case "2":
+                    tier = "3";
+                    break;
+            }
+            
+            speedMult *= 1.5;
+            upgCost *= 2;
+            
+            System.out.println("Equipment has been upgraded.");
+        } else {
+            System.out.println("Equipment is already at max tier.");
+        }
     }
 }

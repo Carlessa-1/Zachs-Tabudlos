@@ -12,34 +12,86 @@ import java.util.ArrayList;
  */
 public class Customer {
     private String name;
-    private String order;
+    private PotionOrder order;
     private int patience;
     private int baseTip;
-    private ArrayList<String> customerTraits = new ArrayList<>();
-    
-    public Customer(String name, String order, int patience, int baseTip){
+    private ArrayList<CustomerTrait> customerTraits;
+
+    public Customer(String name, PotionOrder order, int patience, int baseTip) {
         this.name = name;
         this.order = order;
         this.patience = patience;
         this.baseTip = baseTip;
         customerTraits = new ArrayList<>();
     }
-    
-    public void lowerPatience(){
-        System.out.println("Patience lowered");
+
+    public void placeOrder() {
+        order.placeOrder();
     }
-    
-    public void computeTip(){
-        System.out.println("Tip was computed");
+
+    public void applyTrait(CustomerTrait trait) {
+        customerTraits.add(trait);
+        trait.applyTrait();
     }
-    
-    public boolean isComplete(){
-        System.out.println("Checked if complete");
-        return false;  
+
+    public void lowerPatience(double timeTaken) {
+        double multiplier = 1.0;
+
+        for (CustomerTrait trait : customerTraits) {
+            multiplier *= trait.getPatienceMultiplier();
+        }
+
+        double patienceLoss = timeTaken *multiplier;
+        int Loss = (int) patienceLoss;
+
+        if (patienceLoss > Loss) {
+            Loss++;
+        }
+
+        patience -= Loss;
+
+        if (patience < 0) {
+            patience = 0;
+        }
+
+        System.out.println(name + "'s remaining patience: " + patience);
     }
-    
-    public void recievePotion(){
-        System.out.println("Customer recieved their potion");
+
+    public int computeTip() {
+        double tip = baseTip;
+
+        for (CustomerTrait trait : customerTraits) {
+            tip *= trait.getTipMultiplier();
+        }
+
+        tip *= patience / 100.0;
+
+        int finalTip = (int) tip;
+
+        if (finalTip < 0) {
+            finalTip = 0;
+        }
+
+        return finalTip;
     }
-    
+
+    public boolean isComplete(Potion potion) {
+        return potion != null && potion.matchesOrder(order) && patience > 0;
+    }
+
+    public void receivePotion() {
+        System.out.println(name + " received the correct potion.");
+    }
+
+    public PotionOrder getOrder() {
+        return order;
+    }
+
+    public int getPatience() {
+        return patience;
+    }
+
+    public String getName() {
+        return name;
+    }
 }

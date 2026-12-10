@@ -15,39 +15,26 @@ public class Recipe {
     private String ing1;
     private String ing2;
     private String ing3;
-    private ArrayList<String> craftingSteps = new ArrayList<>();
-    
-    public Recipe(String name, String ing1,String ing2, String ing3){
+    private ArrayList<String> craftingSteps;
+
+    public Recipe(String name, String ing1, String ing2, String ing3) {
         this.name = name;
         this.ing1 = ing1;
         this.ing2 = ing2;
         this.ing3 = ing3;
+
         craftingSteps = new ArrayList<>();
-        
-    }
-    
-    public void canCraft(){
-        System.out.println("You crafted an item."); 
+        craftingSteps.add("Mix");
+        craftingSteps.add("Stir");
+        craftingSteps.add("Heat");
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public boolean canCraft(Player player) {
+        return player.getInventory().contains(ing1) && player.getInventory().contains(ing2) && player.getInventory().contains(ing3);
     }
 
-    public void setIng1(String ing1) {
-        this.ing1 = ing1;
-    }
-
-    public void setIng2(String ing2) {
-        this.ing2 = ing2;
-    }
-
-    public void setIng3(String ing3) {
-        this.ing3 = ing3;
-    }
-
-    public void setCraftingSteps(ArrayList<String> craftingSteps) {
-        this.craftingSteps = craftingSteps;
+    public void addCraftingStep(String step) {
+        craftingSteps.add(step);
     }
 
     public String getName() {
@@ -67,6 +54,26 @@ public class Recipe {
     }
 
     public ArrayList<String> getCraftingSteps() {
-        return craftingSteps;
+        return new ArrayList<>(craftingSteps);
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setIng1(String ing1) {
+        this.ing1 = ing1;
+    }
+
+    public void setIng2(String ing2) {
+        this.ing2 = ing2;
+    }
+
+    public void setIng3(String ing3) {
+        this.ing3 = ing3;
+    }
+
+    public void setCraftingSteps(ArrayList<String> craftingSteps) {
+        this.craftingSteps = new ArrayList<>(craftingSteps);
     }
 }

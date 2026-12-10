@@ -9,14 +9,16 @@ package cs4.q2aa3_ele_castaneda_crisologo_magat;
  * @author ELECTRON
  */
 public class Craftsman extends Merchant {
-       public Craftsman (String name, String merchantType, String speciality){
+
+    public Craftsman(String name, String merchantType, String speciality) {
         super(name, merchantType, speciality);
     }
-       public void sellEquipment() {
-    System.out.println("You bought from the Craftsman!");
-}
-             public boolean checkIfUpgradable() { //someone fix my method name
-    System.out.println("Checked if upgradable");
-           return false;
-}
+
+    public void sellEquipment() {
+        System.out.println("The Craftsman sells tools for potion-making.");
+    }
+
+    public boolean canUpgrade(Equipment equipment) {
+        return equipment.getType().equalsIgnoreCase(speciality) && equipment.canUpgrade();
+    }
 }

@@ -12,8 +12,14 @@ public class PotionOrder {
     private String name;
     private int minimumQuality;
     private double maxTime;
-    
-     public String getName() {
+
+    public PotionOrder(String name, int minimumQuality, double maxTime) {
+        this.name = name;
+        this.minimumQuality = minimumQuality;
+        this.maxTime = maxTime;
+    }
+
+    public String getName() {
         return name;
     }
 
@@ -24,8 +30,8 @@ public class PotionOrder {
     public double getMaxTime() {
         return maxTime;
     }
-    
-        public void setName(String name) {
+
+    public void setName(String name) {
         this.name = name;
     }
 
@@ -36,33 +42,24 @@ public class PotionOrder {
     public void setMaxTime(double maxTime) {
         this.maxTime = maxTime;
     }
-    
-    public PotionOrder(String name, int minimumQuality, double maxTime){
-        this.name = name;
-        this.minimumQuality = minimumQuality;
-        this.maxTime = maxTime;
-    }
-    
-public boolean isAcceptable(Potion potion) {
-    if(potion.getQuality() >= minimumQuality){
-        System.out.println("Potion is acceptable");
-    }
-    else{
-        System.out.println("Potion is not acceptable");
-    }
-    
-    return potion.getQuality() >= minimumQuality;
-}
-    
-    public void placeOrder(){
-        System.out.println("You placed an order for " + name);
-    }
-    
-public void isCorrect(){
-    System.out.println("The potion order is correct!");
-}
 
+    public boolean isAcceptable(Potion potion) {
+        boolean accepted = potion != null && potion.getQuality() >= minimumQuality && potion.getTimeTaken() <= maxTime;
 
+        if (accepted) {
+            System.out.println("Potion quality and preparation time are acceptable.");
+        } else {
+            System.out.println("Potion does not meet the order requirements.");
+        }
 
-   
+        return accepted;
+    }
+
+    public void placeOrder() {
+        System.out.println("Customer ordered: " + name + " (minimum quality " + minimumQuality + ", maximum time " + maxTime + " minutes).");
+    }
+
+    public void isCorrect() {
+        System.out.println("The potion order is correct!");
+    }
 }
