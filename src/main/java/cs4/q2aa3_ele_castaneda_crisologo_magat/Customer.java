@@ -109,4 +109,24 @@ public class Customer {
     public void isCorrect(){
         System.out.println("potion order is correct");
     }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setOrder(PotionOrder order) {
+        this.order = order;
+    }
+
+    public void setPatience(int patience) {
+        this.patience = patience;
+    }
+
+    public void setBaseTip(int baseTip) {
+        this.baseTip = baseTip;
+    }
+
+    public void setCustomerTraits(ArrayList<CustomerTrait> customerTraits) {
+        this.customerTraits = customerTraits;
+    }
 }
