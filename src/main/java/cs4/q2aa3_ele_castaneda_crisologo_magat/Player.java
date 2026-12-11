@@ -17,7 +17,7 @@ public class Player {
     private int gold;
     private ArrayList<String> inventory;
     private ArrayList<String> tools;
-    private ArrayList<Equipment> equipmentOwned;
+    private ArrayList<Equipment> equipmentOwned; // why
 
     public Player(String name, int gold) {
         this.name = name;
@@ -237,9 +237,8 @@ public class Player {
         System.out.println("Received " + payment + " gold for " + potion.getName() + ".");
     }
 
-    public void addIngredient(String ingredientName) {
+    public void addIngredient(String ingredientName) { 
         inventory.add(ingredientName);
-
         System.out.println(ingredientName + " added to inventory.");
     }
 }

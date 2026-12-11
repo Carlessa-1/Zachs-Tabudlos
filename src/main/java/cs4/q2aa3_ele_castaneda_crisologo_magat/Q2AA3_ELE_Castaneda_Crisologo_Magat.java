@@ -18,11 +18,9 @@ public class Q2AA3_ELE_Castaneda_Crisologo_Magat {
 
         Player player = new Player("Babaylan", 500);
 
-        Farmer farmer = new Farmer(
-                "Mang Kardo", "Farmer", "Ingredients");
+        Farmer farmer = new Farmer("Mang Kardo", "Farmer", "Ingredients");
 
-        Craftsman craftsman = new Craftsman(
-                "Mang Panday", "Craftsman", "Heating");
+        Craftsman craftsman = new Craftsman("Mang Panday", "Craftsman", "Heating");
 
         
         farmer.addStock("Aloe");
@@ -39,20 +37,14 @@ public class Q2AA3_ELE_Castaneda_Crisologo_Magat {
         GardenPlot plot = new GardenPlot(null, 0, 0);
 
         
-        Recipe healingRecipe = new Recipe(
-                "Healing Potion",
-                "Aloe", "Sampaguita", "Tree Sap");
+        Recipe healingRecipe = new Recipe("Healing Potion","Aloe", "Sampaguita", "Tree Sap");
 
-        Recipe sleepRecipe = new Recipe(
-                "Sleep Potion",
-                "Aloe", "Sampaguita", "Tree Sap");
+        Recipe sleepRecipe = new Recipe("Sleep Potion","Aloe", "Sampaguita", "Tree Sap");
 
         
-        Event healingFestival = new Event(
-                "Healing Festival", 3, 5);
+        Event healingFestival = new Event("Healing Festival", 3, 5);
 
         healingFestival.getBoostedPotions().add("Healing Potion");
-
         int day = 1;
         int choice = 0;
 
@@ -60,7 +52,7 @@ public class Q2AA3_ELE_Castaneda_Crisologo_Magat {
 
         while (choice != 9) {
 
-            System.out.println("\n========== MAIN MENU ==========");
+            System.out.println("\nMENU");
             System.out.println("Day: " + day + " || Gold: " + player.getGold());
 
             System.out.println("1. Buy equipment");
@@ -210,7 +202,7 @@ public class Q2AA3_ELE_Castaneda_Crisologo_Magat {
 
             } else if (choice == 2) {
 
-                String harvested = plot.harvest();
+                String harvested = plot.harvest(player); //check if this acc works bro   
 
                 if (harvested != null) {
                     player.addIngredient(harvested);

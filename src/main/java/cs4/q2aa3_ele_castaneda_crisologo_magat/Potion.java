@@ -61,6 +61,12 @@ public class Potion {
     }
 
     public boolean matchesOrder(PotionOrder order) {
+        if(name.equalsIgnoreCase(order.getName())){
         return name.equalsIgnoreCase(order.getName()) && order.isAcceptable(this);
+        }
+        else{
+            System.out.println("The order does not match");
+            return false;
+        }
     }
 }

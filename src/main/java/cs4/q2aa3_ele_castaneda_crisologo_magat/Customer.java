@@ -94,4 +94,19 @@ public class Customer {
     public String getName() {
         return name;
     }
+
+    public int getBaseTip() {
+        return baseTip;
+    }
+
+    public ArrayList<CustomerTrait> getCustomerTraits() {
+        return customerTraits;
+    }
+    
+    public void matchesOrder(){
+    System.out.println("Scooba");
+}
+    public void isCorrect(){
+        System.out.println("potion order is correct");
+    }
 }

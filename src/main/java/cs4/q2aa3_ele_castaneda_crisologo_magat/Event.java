@@ -69,10 +69,6 @@ public class Event {
         return triggerDay;
     }
 
-    public int getTrigerDay() {
-        return triggerDay;
-    }
-
     public int getEndDay() {
         return endDay;
     }

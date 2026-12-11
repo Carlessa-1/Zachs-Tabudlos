@@ -50,7 +50,7 @@ public class GardenPlot {
         }
     }
 
-    public String harvest() {
+    public String harvest(Player player) { // when harvesting it should run addIngredient in player class
         if (isEmpty()) {
             System.out.println("There is nothing planted in this plot.");
             return null;
@@ -61,12 +61,16 @@ public class GardenPlot {
             return null;
         }
 
+        else {
         String harvested = plantedIng;
-
+        player.addIngredient(harvested);
         System.out.println("You harvested " + harvested + ".");
         resetPlot();
-
+        
+        player.addIngredient(harvested);
+        
         return harvested;
+        }
     }
 
     public void resetPlot() {
